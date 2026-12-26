@@ -1,3 +1,13 @@
+// Fresh visit or reload: always start at the top. Links from chapter pages (#roadmap) still work.
+(()=>{
+ const nav=performance.getEntriesByType("navigation")[0],type=nav?nav.type:"navigate";
+ const inside=document.referrer.startsWith(new URL(".",location.href).href);
+ if(type==="reload"||(type==="navigate"&&!inside)){
+  history.scrollRestoration="manual";
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+  window.scrollTo({top:0,behavior:"instant"});
+ }
+})();
 const grid=document.getElementById("roadmapGrid");
 let chapterNumber=0;
 curriculum.forEach((section,index)=>{
